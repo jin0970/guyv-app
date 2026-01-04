@@ -1,0 +1,110 @@
+<view class="container">
+  <view class="header">
+    <view class="title">《骨转移癌：科学认知与安心应对指南》</view>
+    <view class="subtitle">AR增强阅读体验 - 让科普知识更生动</view>
+  </view>
+
+  <view class="content">
+    <!-- 放疗常见问题专题 -->
+    <view class="section">
+      <view class="section-title">放疗常见问题专题</view>
+      <view class="section-subtitle">7 个热点疑问，全部支持 AR 查看解答</view>
+
+      <view class="page-list">
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="1" data-type="ar">
+            <view class="page-number">Q1</view>
+            <view class="page-content">
+              <view class="page-title">为什么放疗后会发热难受？</view>
+              <view class="page-desc">几天内的不适如何缓解？布洛芬能用吗？</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="2" data-type="ar">
+            <view class="page-number">Q2</view>
+            <view class="page-content">
+              <view class="page-title">为什么牵拉腹膜/胸膜会更疼？</view>
+              <view class="page-desc">放疗后痛感反而增强的机制与应对</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="3" data-type="ar">
+            <view class="page-number">Q3</view>
+            <view class="page-content">
+              <view class="page-title">机器旋转会把皮肤烤焦吗？</view>
+              <view class="page-desc">放疗设备对皮肤的真实影响</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="4" data-type="ar">
+            <view class="page-number">Q4</view>
+            <view class="page-content">
+              <view class="page-title">含酸奶或冰块能缓解不适吗？</view>
+              <view class="page-desc">口腔“小妙招”的科学性与注意事项</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="5" data-type="ar">
+            <view class="page-number">Q5</view>
+            <view class="page-content">
+              <view class="page-title">靶位大小与剂量有什么关系？</view>
+              <view class="page-desc">身体上画的“靶区”意味着什么</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="6" data-type="ar">
+            <view class="page-number">Q6</view>
+            <view class="page-content">
+              <view class="page-title">放疗后伤口久不愈怎么办？</view>
+              <view class="page-desc">慢性创面护理与何时就医</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+        <view class="page-item-back">
+          <view class="page-item" bindtap="startInteraction" data-page="7" data-type="ar">
+            <view class="page-number">Q7</view>
+            <view class="page-content">
+              <view class="page-title">骨转移放疗会更容易骨折？</view>
+              <view class="page-desc">骨强度变化与防护建议</view>
+            </view>
+            <view class="interaction-btn ar">AR体验</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 使用说明 -->
+<!--    <view class="instruction-card">-->
+<!--      <view class="card-title">使用说明</view>-->
+<!--      <view class="card-content">-->
+<!--        <view class="step">-->
+<!--          <view class="step-number">1</view>-->
+<!--          <view class="step-text">选择要体验的页面</view>-->
+<!--        </view>-->
+<!--        <view class="step">-->
+<!--          <view class="step-number">2</view>-->
+<!--          <view class="step-text">点击对应的交互按钮</view>-->
+<!--        </view>-->
+<!--        <view class="step">-->
+<!--          <view class="step-number">3</view>-->
+<!--          <view class="step-text">根据按钮类型进行不同体验</view>-->
+<!--        </view>-->
+<!--        <view class="step">-->
+<!--          <view class="step-number">4</view>-->
+<!--          <view class="step-text">完成学习任务，点亮足迹</view>-->
+<!--        </view>-->
+<!--      </view>-->
+<!--    </view>-->
+  </view>
+</view>

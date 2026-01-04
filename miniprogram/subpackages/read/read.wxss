@@ -1,0 +1,348 @@
+/* 页面容器 */
+.container {
+  min-height: 100vh;
+  /*background: #FAF5EC;*/
+  padding: 40rpx 30rpx;
+}
+
+/* 头部区域 */
+.header {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #2d4a52;
+  margin-bottom: 15rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #4f6d74;
+  line-height: 1.5;
+}
+
+/* 内容区域 */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 50rpx;
+}
+
+/* 章节区域 */
+.section {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 8rpx 25rpx rgba(48, 88, 96, 0.12);
+  border: 2rpx solid rgba(70, 126, 140, 0.15);
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #3c6d78;
+  margin-bottom: 10rpx;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 28rpx;
+  color: #5f7c84;
+  text-align: center;
+  margin-bottom: 30rpx;
+  font-style: italic;
+}
+
+/* 页面列表 */
+.page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.page-item {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: 25rpx 30rpx;
+  background: rgba(255,255,255,0.5);
+  border-radius: 100rpx;
+  height: 150rpx;
+}
+
+.page-item-back {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 10rpx;
+  /*border: 2rpx solid rgba(70, 126, 140, 0.15);*/
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 170rpx;
+  background: linear-gradient(to right, #C4E2E0, #FEEDC2);
+  border-radius: 110rpx;
+}
+
+.page-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(46, 86, 97, 0.2);
+}
+
+.page-number {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #2d4a52;
+  background: rgba(45, 74, 82, 0.08);
+  padding: 8rpx 15rpx;
+  border-radius: 20rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.page-content {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.page-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2d4a52;
+  margin-bottom: 8rpx;
+  line-height: 1.3;
+}
+
+.page-desc {
+  font-size: 24rpx;
+  color: #4f6d74;
+  line-height: 1.4;
+}
+
+/* 交互按钮样式 */
+.interaction-btn {
+  padding: 15rpx 25rpx;
+  border-radius: 25rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  color: white;
+  text-align: center;
+  min-width: 120rpx;
+}
+
+.interaction-btn:active {
+  transform: scale(0.95);
+}
+
+/* AR体验按钮 */
+.interaction-btn.ar {
+  background: #FDEDBC;
+  color: #2d4a52;
+  box-shadow: 0 4rpx 15rpx rgba(45, 74, 82, 0.2);
+}
+
+.interaction-btn.ar:active {
+  box-shadow: 0 2rpx 8rpx rgba(45, 74, 82, 0.3);
+}
+
+/* 阅读按钮 */
+.interaction-btn.read {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  box-shadow: 0 4rpx 15rpx rgba(52, 152, 219, 0.3);
+}
+
+.interaction-btn.read:active {
+  box-shadow: 0 2rpx 8rpx rgba(52, 152, 219, 0.4);
+}
+
+/* 问卷按钮 */
+.interaction-btn.quiz {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  box-shadow: 0 4rpx 15rpx rgba(231, 76, 60, 0.3);
+}
+
+.interaction-btn.quiz:active {
+  box-shadow: 0 2rpx 8rpx rgba(231, 76, 60, 0.4);
+}
+
+/* 小游戏按钮 */
+.interaction-btn.game {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  box-shadow: 0 4rpx 15rpx rgba(243, 156, 18, 0.3);
+}
+
+.interaction-btn.game:active {
+  box-shadow: 0 2rpx 8rpx rgba(243, 156, 18, 0.4);
+}
+
+/* 说明卡片 */
+.instruction-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 8rpx 25rpx rgba(48, 88, 96, 0.12);
+  border: 2rpx solid rgba(70, 126, 140, 0.15);
+}
+
+.card-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #3c6d78;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.step-number {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  border: 4rpx solid #BCE3E8;
+  color: #2d4a52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 32rpx;
+  color: #2d4a52;
+  font-weight: 500;
+}
+
+/* 交互类型说明 */
+.interaction-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.type-item {
+  background: linear-gradient(135deg, rgba(188, 227, 232, 0.25), rgba(253, 237, 188, 0.4));
+  border-radius: 15rpx;
+  padding: 25rpx 20rpx;
+  text-align: center;
+  border: 2rpx solid rgba(70, 126, 140, 0.15);
+  transition: all 0.3s ease;
+}
+
+.type-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(46, 86, 97, 0.2);
+}
+
+.type-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.type-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2d4a52;
+  margin-bottom: 8rpx;
+}
+
+.type-desc {
+  font-size: 22rpx;
+  color: #4f6d74;
+  line-height: 1.4;
+}
+
+/* 功能列表 */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 15rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 25rpx;
+  box-shadow: 0 4rpx 15rpx rgba(48, 88, 96, 0.12);
+  border: 2rpx solid rgba(70, 126, 140, 0.15);
+  transition: all 0.3s ease;
+}
+
+.feature-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(48, 88, 96, 0.2);
+}
+
+.feature-icon {
+  font-size: 48rpx;
+  flex-shrink: 0;
+}
+
+.feature-content {
+  flex: 1;
+}
+
+.feature-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2d4a52;
+  margin-bottom: 8rpx;
+}
+
+.feature-desc {
+  font-size: 26rpx;
+  color: #4f6d74;
+  line-height: 1.4;
+}
+
+/* 操作区域 */
+.action-section {
+  text-align: center;
+  margin-top: 40rpx;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 15rpx;
+  color: #2d4a52;
+  padding: 30rpx 60rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 25rpx rgba(48, 88, 96, 0.25);
+  transition: all 0.3s ease;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 15rpx rgba(48, 88, 96, 0.35);
+}
+
+.btn-icon {
+  font-size: 36rpx;
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
