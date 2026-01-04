@@ -1,0 +1,123 @@
+<view class="ai-page">
+  <!-- 顶部头像 + 名称 -->
+  <view class="ai-header">
+    <text class="ai-app-name" bindtap="questPhone">骨鸽医生</text>
+    <text class="ai-app-desc">AI回答仅供参考，请勿用于医疗诊断或就医决策</text>
+  </view>
+  <view style="height:200rpx"></view>
+
+  <!-- 月报可视化（AI 页本地绘制饼图） -->
+  <view class="ai-pie-section" wx:if="{{showChart}}">
+    <view class="ai-pie-card">
+      <view class="ai-pie-header">
+        <view class="ai-pie-title">本月状态分布</view>
+        <view class="ai-pie-badge">本月</view>
+      </view>
+      <view class="ai-pie-body">
+        <canvas type="2d" id="aiPieCanvas" class="ai-pie-canvas"></canvas>
+        <view class="ai-pie-legend">
+          <view class="ai-pie-legend-item" wx:for="{{pieLegend}}" wx:key="label">
+            <view class="ai-pie-color" style="background: {{item.color}}"></view>
+            <view class="ai-pie-label">{{item.label}} ({{item.count}})</view>
+          </view>
+        </view>
+      </view>
+      <view class="ai-pie-summary" wx:if="{{chartSummary}}">{{chartSummary}}</view>
+    </view>
+  </view>
+
+  <!-- 提示文字和加载历史记录按钮（仅在无对话时显示） -->
+  <view
+    class="ai-history-tip"
+    wx:if="{{messages.length === 0 && !historyLoaded && !isLoadingHistory}}"
+    bindtap="loadHistoryByClick"
+  >
+    <text>已开启新对话,点击加载历史对话</text>
+  </view>
+
+  <!-- 介绍 + 常见问题（保持一直显示）-->
+  <view class="ai-intro-wrapper" wx:if="{{!talkingTag && messages.length === 0}}">
+    <view class="intro">哪里疼点哪里</view>
+    <view class="questions">
+      <view
+        class="question-item"
+        wx:for="{{questionList}}"
+        wx:key="index"
+        bindtap="onSuggestionTap"
+        data-question="{{item.question}}"
+      >
+        <image src="{{item.img}}"></image>
+      </view>
+    </view>
+    <view class="input-info">以上都不是？试试输入你的疑问</view>
+  </view>
+
+  <!-- 对话区域 -->
+  <view class="ai-chat-list">
+    <!-- 占位内容 -->
+    <view wx:if="{{messages.length === 0}}" class="ai-chat-placeholder"></view>
+
+    <!-- 加载历史记录提示 -->
+    <view class="ai-history-loading-tip" wx:if="{{isLoadingHistory}}">
+      <text>加载历史记录中...</text>
+    </view>
+
+    <view wx:for="{{messages}}" wx:key="index" id="msg-{{index}}">
+      <!-- AI 消息 -->
+      <view wx:if="{{item.role === 'assistant' && item.html}}" class="ai-msg-row ai-msg-ai">
+        <view class="ai-chat-item from-ai">
+          <rich-text class="ai-chat-text" nodes="{{item.html || item.text}}"></rich-text>
+        </view>
+      </view>
+
+      <!-- 用户消息 -->
+      <view wx:elif="{{item.role === 'user'}}" class="ai-msg-row ai-msg-user">
+        <view class="ai-chat-item from-user">
+          <text class="ai-chat-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 思考中动效气泡（不再重复头像，只展示加载动画） -->
+    <view wx:if="{{pending}}" class="ai-thinking-wrapper">
+      <view class="thinking-bubble">
+        <view class="thinking-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <text class="thinking-text">思考中</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区 -->
+  <view class="ai-input-area">
+    <view class="ai-input-inner">
+    <view class="ai-mic-icon" bindtap="onMicTap">
+        <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/mic-icon.png" mode="aspectFit"></image>
+      </view>
+      <textarea
+        class="ai-textarea"
+        placeholder="请输入你的问题"
+        placeholder-class="ai-textarea-placeholder"
+        maxlength="{{inputMaxLen}}"
+        value="{{inputValue}}"
+        bindinput="onInput"
+        auto-height="{{true}}"
+        show-confirm-bar="{{false}}"
+      />
+    </view>
+    <view class="ai-toolbar">
+      <button
+        class="ai-send-btn {{inputLength === 0 ? 'ai-send-btn-disabled' : ''}}"
+        bindtap="onSend"
+      >
+        <view class="ai-send-icon"></view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 自定义底边栏 -->
+  <custom-tabbar current="ai"></custom-tabbar>
+</view>

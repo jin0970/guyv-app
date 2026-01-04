@@ -1,28 +1,55 @@
 {
+  "lazyCodeLoading": "requiredComponents",
   "pages": [
-    "pages/index/index",
-    "pages/scene/image-ar/image-ar",
-    "pages/scene/cloudar/cloudar",
-    "pages/scene/web3d/web3d",
-    "pages/scene/plane/horizontal/horizontal",
-    "pages/scene/plane/vertical/vertical",
-    "pages/scene/plane/auto-place/auto-place",
-    "pages/scene/roam/roam",
-    "pages/scene/world/world",
-    "pages/collection/cloudar/cloudar",
-    "pages/collection/image-ar/image-ar"
+    "pages/index/index"
+  ],
+  "subpackages": [
+    {
+      "root": "subpackages/scene",
+      "pages": [
+        "image-ar/image-ar",
+        "image-ar1/image-ar1",
+        "image-ar2/image-ar2",
+        "image-ar3/image-ar3",
+        "image-ar4/image-ar4",
+        "image-ar5/image-ar5"
+      ],
+      "plugins": {
+        "kivicube": {
+          "version": "2.16.2",
+          "provider": "wx3bbab3920eabccb2"
+        }
+      },
+      "independent": true
+    },
+    {
+      "root": "subpackages/read",
+      "pages": [
+        "read"
+      ],
+      "independent": true
+    },
+    {
+      "root": "subpackages/follow",
+      "pages": [
+        "follow",
+        "record-status",
+        "record-audio"
+      ]
+    },
+    {
+      "root": "subpackages/ai-chat",
+      "pages": [
+        "ai"
+      ],
+      "independent": true
+    }
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Kivicube插件入门示例",
-    "navigationBarTextStyle": "black"
-  },
-  "plugins": {
-    "kivicube": {
-      "version": "2.16.2",
-      "provider": "wx3bbab3920eabccb2"
-    }
+    "navigationBarBackgroundColor": "#24BCC2",
+    "navigationBarTitleText": "骨语APP",
+    "navigationBarTextStyle": "white"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

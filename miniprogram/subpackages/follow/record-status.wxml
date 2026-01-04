@@ -1,0 +1,151 @@
+<view class="record-page">
+  <!-- 顶部导航栏 -->
+  <view class="record-header">
+    <view class="back-btn" bindtap="onBack">
+    </view>
+    <view class="header-title">{{isReadonly ? '状态详情' : '记录现在状态'}}</view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="record-content">
+    <!-- 登录状态提示 -->
+    <view class="login-tip" wx:if="{{!isLoggedIn}}">
+      <text class="login-tip-text">请先登录以保存您的个人状态</text>
+      <button class="login-btn-mini" bindtap="onWxLogin">微信登录</button>
+    </view>
+
+    <!-- 详情信息，仅只读模式展示 -->
+    <view class="form-section" wx:if="{{isReadonly && (detailDate || detailTime || detailComment)}}">
+      <view class="form-label">记录信息</view>
+      <view class="detail-block record-info-block">
+        <view wx:if="{{detailDate}}" class="detail-row">日期：{{detailDate}}</view>
+        <view wx:if="{{detailTime}}" class="detail-row">时间：{{detailTime}}</view>
+      </view>
+    </view>
+
+    <!-- 状态名称 -->
+    <view class="form-section">
+      <view class="form-label">状态名称</view>
+      <view class="input-wrapper {{focusStatusName ? 'focused' : ''}}">
+        <image class="input-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/input-icon.png"
+               mode="aspectFit"></image>
+        <input class="form-input"
+               type="text"
+               placeholder=""
+               value="{{statusName}}"
+               disabled="{{isReadonly}}"
+               bindinput="onStatusNameInput"
+               bindfocus="onStatusNameFocus"
+               bindblur="onStatusNameBlur"
+               maxlength="50"/>
+      </view>
+    </view>
+
+    <!-- 感受输入 -->
+    <view class="form-section">
+      <view class="form-label">{{isReadonly ? '此刻感受' : '说说你现在的感受吧'}}</view>
+      <view class="textarea-wrapper {{focusFeelings ? 'focused' : ''}}">
+        <textarea class="form-textarea"
+                  placeholder="点击上传按钮自动生成状态名称"
+                  value="{{feelings}}"
+                  disabled="{{isReadonly}}"
+                  bindinput="onFeelingsInput"
+                  bindfocus="onFeelingsFocus"
+                  bindblur="onFeelingsBlur"
+                  auto-height="{{true}}"
+                  maxlength="500"/>
+        <view class="textarea-toolbar" wx:if="{{!isReadonly}}">
+          <view class="toolbar-btn" bindtap="onCamera">
+            <image class="toolbar-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/img-icon.png"
+                   mode="aspectFit"></image>
+          </view>
+          <view class="toolbar-btn" bindtap="onMicrophone">
+            <image class="toolbar-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/audio-icon.png"
+                   mode="aspectFit"></image>
+          </view>
+          <view class="toolbar-btn" bindtap="onUpload">
+            <image class="toolbar-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/upload-icon.png"
+                   mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+      <!-- 图片预览（最多 2 张） -->
+      <view class="image-preview-wrapper {{images.length === 1 ? 'single-image' : 'multi-image'}}"
+            wx:if="{{images && images.length}}">
+        <block wx:for="{{images}}" wx:key="*this" wx:for-index="index">
+          <view class="record-image-wrapper"
+                bindtap="onPreviewImage"
+                data-index="{{index}}">
+            <image class="record-image" src="{{item}}" mode="aspectFill"></image>
+            <view class="delete-image-btn"
+                  wx:if="{{!isReadonly}}"
+                  data-index="{{index}}"
+                  catchtap="onDeleteImage">
+              ×
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 表情选择 -->
+    <view class="form-section">
+      <view class="form-label">{{isReadonly ? '此刻心情' : '选个表情,让我们懂你心情'}}</view>
+      <view class="emoji-selector">
+        <view class="emoji-item {{selectedEmoji === 1 ? 'selected' : ''}}"
+              bindtap="selectEmoji"
+              data-emoji="1">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo1.png"></image>
+        </view>
+        <view class="emoji-item {{selectedEmoji === 2 ? 'selected' : ''}}"
+              bindtap="selectEmoji"
+              data-emoji="2">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo2.png"></image>
+        </view>
+        <view class="emoji-item {{selectedEmoji === 3 ? 'selected' : ''}}"
+              bindtap="selectEmoji"
+              data-emoji="3">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo3.png"></image>
+        </view>
+        <view class="emoji-item {{selectedEmoji === 4 ? 'selected' : ''}}"
+              bindtap="selectEmoji"
+              data-emoji="4">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo4.png"></image>
+        </view>
+        <view class="emoji-item {{selectedEmoji === 5 ? 'selected' : ''}}"
+              bindtap="selectEmoji"
+              data-emoji="5">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo5.png"></image>
+        </view>
+      </view>
+    </view>
+
+
+    <!-- 详情信息，仅只读模式展示 -->
+    <view class="form-section" wx:if="{{isReadonly && (detailComment)}}">
+      <view class="form-label">骨鸽医生</view>
+      <view class="input-wrapper">
+        <image class="input-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/guge.png"
+               mode="aspectFit"></image>
+        <input class="form-input"
+               type="text"
+               placeholder=""
+               value="{{detailComment}}"
+               disabled/>
+      </view>
+    </view>
+
+
+    <!-- 创建按钮 -->
+    <view class="create-btn-wrapper" wx:if="{{!isReadonly}}">
+      <view class="create-btn" bindtap="onCreateStatus">
+        <text>创建现在状态</text>
+        <text class="plus-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义底边栏 -->
+  <custom-tabbar current="follow"></custom-tabbar>
+</view>
+

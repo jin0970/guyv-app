@@ -1,99 +1,44 @@
-# Kivicube插件入门使用示例
-
-## 源码导航
-
-### 一、 场景
-
-#### 1. [世界AR](./miniprogram/pages/scene/world/)
-
-#### 2. 平面AR
-
-##### (1). [AR指示器点击放置 - 水平面](./miniprogram/pages/scene/plane/horizontal/)
-
-##### (2). [AR指示器点击放置 - 竖直面](./miniprogram/pages/scene/plane/vertical/)
-
-##### (3). [检测到平面自动放置](./miniprogram/pages/scene/plane/auto-place/)
-
-#### 3. [漫游AR](./miniprogram/pages/scene/roam/)
-
-#### 4. [图像AR](./miniprogram/pages/scene/image-ar/)
-
-#### 5. [云识别/陀螺仪](./miniprogram/pages/scene/cloudar/)
-
-#### 6. [3D互动](./miniprogram/pages/scene/index/)
-
-### 二、 合辑
-
-#### 1. 世界AR - *敬请期待*
-
-#### 2. 平面AR/漫游AR - *敬请期待*
-
-#### 3. [图像AR](./miniprogram/pages/collection/image-ar/)
-
-#### 4. [云识别/陀螺仪](./miniprogram/pages/collection/cloudar/)
-
-## 快速开始
-
-### 1.导入微信开发者工具
-
-![导入项目](https://project.kivisense.com/wechat-kivicube-plugin-quickstart/img/import.jpg)
-
-![配置AppID](https://project.kivisense.com/wechat-kivicube-plugin-quickstart/img/appid.jpg)
-
-### 2.预览小程序AR效果
-
-#### 2.1在微信开发者工具中生成预览二维码
-
-![点击预览](https://project.kivisense.com/wechat-kivicube-plugin-quickstart/img/preview.jpg)
-
-![扫描二维码](https://project.kivisense.com/wechat-kivicube-plugin-quickstart/img/qr-code.jpg)
-
-#### 2.2打开各个示例页面进行体验
-
-你也可以修改源码中的场景id或合辑id，预览属于你自己的场景/合辑。
-
-### 3.了解更多关于小程序AR教程
-
-更多信息，请参考：[https://www.yuque.com/kivicube/manual/mp-ar](https://www.yuque.com/kivicube/manual/mp-ar)
-
-高级API示例，请参考：[https://github.com/kivisense/wechat-kivicube-plugin-api-demo](https://github.com/kivisense/wechat-kivicube-plugin-api-demo)
-
-## 示例体验识别图
-
-1. [世界AR场景](./miniprogram/pages/scene/world/)
-
-识别图
-
-![识别图](./assets/scene/world/Kivisense-Wall.jpg)
-
-效果展示：
-
-![效果](./assets/scene/world/World-AR2.gif)
-
-2. [图像AR场景](./miniprogram/pages/scene/image-ar/)
-
-![识别图](./assets/scene/image-ar/image.png)
-
-3. [云识别/陀螺仪场景](./miniprogram/pages/scene/cloudar/)
-
-![识别图](./assets/scene/cloudar/image.png)
-
-4. [图像AR合辑](./miniprogram/pages/collection/image-ar/)
-
-识别图1：
-
-![识别图](./assets/collection/cloudar/img1.png)
-
-识别图2：
-
-![识别图](./assets/collection/cloudar/img2.png)
-
-5. [云识别/陀螺仪合辑](./miniprogram/pages/collection/cloudar/)
-
-识别图1：
-
-![识别图](./assets/collection/cloudar/img1.png)
-
-识别图2：
-
-![识别图](./assets/collection/cloudar/img2.png)
+# 骨语APP
+## 说明
+骨转移癌科普手册的配套APP，使用原生微信小程序开发
+## 总体技术架构
+![img_1.png](img_1.png)
+## 小程序技术架构
+![img_2.png](img_2.png)
+## 总体开发版本与技术
+当前版本：v1.0 \
+前端技术：微信小程序原生框架、Kivicube AR 插件。 \
+后端与云服务：腾讯云开发TCB（云函数SCF、云数据库 MongoDB、云存储 COS）、腾讯云 AI 平台（智能体 Agent、语音识别ASR）。 \
+开发环境：微信开发者工具。
+## 模块功能说明
+1. 疼痛记录模块
+* 日历视图：按日展示情绪状态（1–5 级表情）。
+* 日记记录：可进行当日状态记录，包含标题、内容、时间、图片（最多 2 张）。
+* 日记查看：支持以只读模式查看有状态日期的所有日记列表与任一日期记录详情。
+* 智能文案生成：调用智能体api自动生成「今日标题」与「关怀评论」。
+* 图片上传。
+* 语音输入：录音、实时语音转文字，自动写入输入框。
+* 月度数据汇总入口：为 AI 月报提供原始日状态数据。
+2. AI对话模块
+* 关怀对话：支持与智能体进行多轮对话，提供情绪疏导和疼痛管理建议。 
+* Markdown 渲染：结果使用富文本展示，提升阅读体验。 
+* 语音输入：可从录音页面返回语音转写结果，直接作为提问内容。 
+* 月度报告对话：在收到月度统计数据后，自动生成本月情绪总结和个性化建议，并以对话形式呈现。
+3. AR阅读模块
+* AR 场景阅读：小程序内为绘本每一页提供入口按钮，对实体绘本识别后展示 3D/动画 AR 内容。
+## 小程序开发说明
+### AR插件说明
+在微信小程序中直接接入Kivicube AR 能力插件，业务页面通过自定义入口，跳转到对应的 Kivicube AR 识别页面，由插件完成识别与渲染。
+### 云服务技术说明
+1. 云函数SCF： 本项目后端逻辑全部基于 腾讯云·云开发（TCB）的云函数 SCF 实现，包括 mysql（情绪/疼痛记录 CRUD 与统计）、getopenid（用户认证）、asr（语音识别）等，前端通过 wx.cloud.callFunction 统一调用，无需自建服务器。语音转文字功能通过自建 asr 云函数对接 腾讯云语音识别服务 完成，录音文件在小程序内转为 Base64 后发送至云函数，由后端调用 ASR SDK 识别并返回文本结果，用于自动填充记录内容和 AI 对话输入。
+![img_3.png](img_3.png)
+2. 云数据库MongoDB： 本项目业务数据基于 腾讯云·云开发（TCB）提供的 MongoDB 文档型云数据库存储，集合命名为records，用于保存用户每日的情绪/疼痛状态、标题、文本内容和图片 URL 等结构化信息，支持按日/按月查询与统计。
+![img_4.png](img_4.png)
+3. 云存储 COS： 静态资源与用户图片统一存放在 腾讯云对象存储 COS，通过云函数上传并返回访问 URL，前端在记录详情中使用。
+![img_5.png](img_5.png)
+4. 智能体 Agent API： 本项目的 AI 对话接入流程：首先在 腾讯云智能体开发平台 上创建并配置了一个专用智能体应用，然后通过 腾讯云 AI+ 集成后云托管到服务器，前端可直接调用API与智能体建立流式通道，实现多轮对话、上下文记忆和流式输出。
+![img_6.png](img_6.png)
+## UI
+![img_7.png](img_7.png)
+## 体验入口
+![img.png](img.png)

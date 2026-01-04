@@ -1,0 +1,43 @@
+.custom-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  /*border-top: 1rpx solid #e5e5e5;*/
+  z-index: 9999;
+  /* 适配 iPhone X 等底部安全区域 */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 0;
+  transition: all 0.3s;
+}
+
+.tab-icon {
+  width: 54rpx;
+  height: 54rpx;
+  margin-bottom: 4rpx;
+}
+
+.tab-text {
+  font-size: 30rpx;
+  color: #999999;
+  transition: color 0.3s;
+}
+
+.tab-item.active .tab-text {
+  color: #00D4AA;
+  font-weight: 500;
+}
+

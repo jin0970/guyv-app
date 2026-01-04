@@ -1,0 +1,16 @@
+<kivicube-scene
+  class="kivicube"
+  scene-id="8IxM04V22iD2mJf86iOTr4D3717r94Ml"
+  bindready="ready"
+  binderror="error"
+  binddownloadAssetStart="downloadStart"
+  binddownloadAssetProgress="downloadProgress"
+  binddownloadAssetEnd="downloadEnd"
+  bindloadSceneStart="loadStart"
+  bindloadSceneEnd="loadEnd"
+  bindsceneStart="sceneStart"
+  bindopenUrl="openUrl"
+  bindtracked="tracked"
+  bindlostTrack="lostTrack"
+  bindphoto="photo"
+/>

@@ -1,0 +1,132 @@
+<view class="follow-page">
+  <!-- 顶部横幅 -->
+  <view class="follow-header">
+    <view class="header-content">
+      <view class="header-date">{{currentDate}}</view>
+      <view class="header-year">{{currentYear}}年</view>
+      <view class="record-btn" bindtap="onRecordStatus">记录现在状态</view>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="follow-content">
+    <!-- 标签页 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'month' ? 'active' : ''}}" bindtap="switchTab" data-tab="month">月</view>
+      <view class="tab-item {{activeTab === 'diary' ? 'active' : ''}}" bindtap="switchTab" data-tab="diary">日记</view>
+    </view>
+
+    <!-- 日历视图 -->
+    <view class="tab-content" wx:if="{{activeTab === 'month'}}">
+      <!-- 月份导航 -->
+      <view class="month-nav">
+        <view class="nav-arrow" bindtap="prevMonth">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/left-arrow.png"></image>
+        </view>
+        <view class="month-title">{{displayYear}}年{{displayMonth < 10 ? '0' + displayMonth : displayMonth}}月</view>
+        <view class="nav-arrow" bindtap="nextMonth">
+          <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/right-arrow.png"></image>
+        </view>
+      </view>
+
+      <!-- 星期标题 -->
+      <view class="weekdays">
+        <view class="weekday" wx:for="{{weekdays}}" wx:key="index">{{item}}</view>
+      </view>
+
+      <!-- 日历网格 -->
+      <view class="calendar-grid">
+        <view class="calendar-day {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.hasRecord ? 'has-record' : ''}}"
+              wx:for="{{calendarDays}}"
+              wx:key="index"
+              bindtap="selectDate"
+              data-date="{{item.date}}">
+          <view class="day-emoji" wx:if="{{item.emoji}}">
+            <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo{{item.emoji}}.png"></image>
+          </view>
+          <view wx:else class="day-number">{{item.day}}</view>
+        </view>
+      </view>
+
+      <!-- 浮动操作按钮 -->
+      <view class="fab-container">
+        <view class="fab-btn" bindtap="onVoiceRecord">
+          <image class="fab-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/add.png" mode="aspectFit"></image>
+        </view>
+        <view class="fab-btn" bindtap="onAiStatic">
+          <image class="fab-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/static.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日记视图 -->
+    <view class="tab-content diary-view" wx:if="{{activeTab === 'diary'}}">
+      <!-- 无记录提示 -->
+      <view class="no-records" wx:if="{{diaryEntries.length === 0}}">
+        <view class="no-records-icon">📝</view>
+        <view class="no-records-text">暂无记录</view>
+        <view class="no-records-hint" wx:if="{{selectedDateStr}}">{{selectedDateStr}}</view>
+      </view>
+
+      <!-- 日记列表 -->
+      <view class="diary-timeline" wx:if="{{diaryEntries.length > 0}}">
+        <!-- 日期标题 -->
+        <view class="diary-date-header" wx:if="{{diaryEntries[0].date}}">
+          <view class="date-header-text">{{diaryEntries[0].date}}</view>
+        </view>
+
+        <view class="diary-entry" wx:for="{{diaryEntries}}" wx:key="index">
+          <!-- 时间轴左侧 -->
+          <view class="timeline-left">
+            <view class="timeline-dot">
+              <image class="clock-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/clock.png" mode="aspectFit"></image>
+              <view class="time-text">{{item.time}}</view>
+            </view>
+            <view class="timeline-line" wx:if="{{index < diaryEntries.length - 1}}"></view>
+          </view>
+
+          <!-- 日记卡片 -->
+          <view class="diary-card"
+                bindtap="onDiaryCardTap"
+                data-title="{{item.title}}"
+                data-content="{{item.content}}"
+                data-emoji="{{item.emoji}}"
+                data-comment="{{item.comment}}"
+                data-time="{{item.time}}"
+                data-date="{{item.date}}"
+                data-images="{{item.images}}">
+            <view class="card-header">
+              <view class="card-emoji">
+                <image src="https://test-1381697872.cos.ap-beijing.myqcloud.com/Emo{{item.emoji}}.png"></image>
+              </view>
+              <view class="card-images">
+                <view class="card-image" wx:for="{{item.images}}" wx:key="*this">
+                  <image src="{{item}}" mode="aspectFill"></image>
+                </view>
+              </view>
+            </view>
+            <view class="card-title">{{item.title}}</view>
+            <view class="card-content">{{item.content}}</view>
+            <view class="card-comment" wx:if="{{item.comment}}">
+              <image class="pin-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/guge.png" mode="aspectFit"></image>
+              <text class="comment-text">骨鸽医生：{{item.comment}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 浮动操作按钮 -->
+      <view class="fab-container">
+        <view class="fab-btn" bindtap="onVoiceRecord">
+          <image class="fab-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/add.png" mode="aspectFit"></image>
+        </view>
+        <view class="fab-btn" bindtap="onAiStatic">
+          <image class="fab-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/static.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义底边栏 -->
+  <custom-tabbar current="follow"></custom-tabbar>
+</view>

@@ -1,0 +1,442 @@
+/* 页面容器 */
+.follow-page {
+  min-height: 100vh;
+  background: #F8F9FB;
+  /*padding-bottom: calc(100rpx + env(safe-area-inset-bottom));*/
+  box-sizing: border-box;
+}
+
+/* 顶部横幅 */
+.follow-header {
+  background: url("https://test-1381697872.cos.ap-beijing.myqcloud.com/follow-bgc.png") no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+  min-height: 400rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header-illustration {
+  width: 180rpx;
+  height: 180rpx;
+  margin-right: 30rpx;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.book-illustration {
+  width: 100%;
+  height: 100%;
+}
+
+.header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 400rpx;
+  text-align: center;
+  align-items: center;
+}
+
+.header-date {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  margin-bottom: 10rpx;
+}
+
+.header-year {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  margin-bottom: 20rpx;
+  opacity: 0.9;
+}
+
+.record-btn {
+  background: #24BCC2;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  height: 45rpx;
+  line-height: 45rpx;
+  padding: 12rpx 45rpx;
+  border-radius: 40rpx;
+  display: inline-block;
+  width: fit-content;
+  letter-spacing: 0.5rpx;
+}
+
+/* 主内容区 */
+.follow-content {
+  background: #F8F9FB;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 40rpx;
+  min-height: calc(100vh - 300rpx);
+  margin-bottom: 300rpx;
+}
+
+/* 标签页 */
+.tab-bar {
+  display: flex;
+  margin-bottom: 30rpx;
+  width: 80%;
+  margin-left: 10%;
+  background-color: #24BCC2;
+  height: 50rpx;
+  border-radius: 35rpx;
+  padding: 10rpx;
+}
+
+.tab-item {
+  padding: 12rpx 40rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  /*margin-right: 20rpx;*/
+  background: #24BCC2;
+  color: #FFFFFF;
+  flex: 1;
+  text-align: center;
+  line-height: 100%;
+  /*border: 2rpx solid #24BCC2;*/
+}
+
+.tab-item.active {
+  background: #FFFFFF;
+  color: #24BCC2;
+}
+
+/* 日历视图 */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  line-height: 50rpx;
+}
+
+.nav-arrow {
+  display: flex;
+  font-size: 40rpx;
+  color: #24BCC2;
+  padding: 0 20rpx;
+  font-weight: bold;
+  align-items: center;
+  width: 35rpx;
+  height: 40rpx;
+}
+
+.nav-arrow image{
+  width: 100%;
+  height: 100%;
+}
+
+.month-title {
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+  margin: 0 40rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.weekdays {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.weekday {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  padding: 10rpx 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  /*gap: 30rpx;*/
+  margin-bottom: 40rpx;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #666;
+  position: relative;
+  border: 1rpx solid #666;
+  margin: 10rpx;
+}
+
+.calendar-day.other-month {
+  color: #CCCCCC;
+  border: 1rpx solid #ccc;
+  background-color: #F4F4F4;
+}
+
+.calendar-day.today {
+  background: #24BCC2;
+  color: #FFFFFF;
+}
+
+.calendar-day.has-record {
+  background-color: transparent;
+  border: transparent;
+}
+
+.day-number {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.day-emoji {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-emoji image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 日记视图 */
+.diary-view {
+  position: relative;
+}
+
+/* 无记录提示 */
+.no-records {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 30rpx;
+  min-height: 400rpx;
+}
+
+.no-records-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.no-records-text {
+  font-size: 32rpx;
+  color: #999999;
+  margin-bottom: 10rpx;
+}
+
+.no-records-hint {
+  font-size: 24rpx;
+  color: #CCCCCC;
+}
+
+.diary-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.diary-entry {
+  display: flex;
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.timeline-left {
+  transform: translateY(130rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 15rpx;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 110rpx;
+  height: 110rpx;
+  border: 10rpx solid #DCF5EB;
+  border-radius: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.clock-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.time-text {
+  font-size: 26rpx;
+  text-align: center;
+  /*color: #FFFFFF;*/
+  margin-top: 2rpx;
+}
+
+.timeline-line {
+  width: 5rpx;
+  flex: 1;
+  background: #24BCC2;
+  min-height: 140rpx;
+}
+
+.timeline-line::after {
+  content: '';
+  width: 5rpx;
+  background: #24BCC2;
+  height: 40rpx;
+  top: 100%;
+  position: absolute;
+}
+
+.diary-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 30rpx;
+  box-shadow: 0 0 13rpx rgba(36, 188, 194, 0.3);
+  position: relative;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+/* 日期标题 */
+.diary-date-header {
+  margin-bottom: 10rpx;
+  padding: 10rpx 0;
+  text-align: center;
+  transform: translateY(-20rpx);
+}
+
+.date-header-text {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #24BCC2;
+  letter-spacing: 1rpx;
+}
+
+.card-emoji {
+  width: 80rpx;
+  height: 80rpx;
+  font-size: 40rpx;
+}
+
+.card-emoji image {
+  width: 100%;
+  height: 100%;
+}
+
+
+.card-images {
+  display: flex;
+  gap: 8rpx;
+  height: 80rpx;
+  flex-shrink: 0;
+}
+
+.card-image {
+  width: 100rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+.card-image image {
+  width: 100rpx;
+  height: 80rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 15rpx;
+}
+
+.card-content {
+  font-size: 24rpx;
+  color: #aaa;
+  letter-spacing: 0.01rem;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-comment {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20rpx;
+  /*border-top: 1rpx solid #F0F0F0;*/
+}
+
+.pin-icon {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 10rpx;
+  margin-top: 4rpx;
+}
+
+.comment-text {
+  font-size: 24rpx;
+  /*color: #24BCC2;*/
+  line-height: 1.5;
+  letter-spacing: 0.01rem;
+  flex: 1;
+}
+
+/* 浮动操作按钮 */
+.fab-container {
+  position: fixed;
+  right: 30rpx;
+  bottom: calc(150rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  z-index: 100;
+}
+
+.tab-content {
+  position: relative;
+  background-color: #fff;
+  padding: 30rpx;
+  /*padding-top:0rpx;*/
+  border-radius: 10rpx;
+  box-shadow: 0 0 10rpx rgba(200,200,200, 0.3);
+}
+
+.fab-btn {
+  width: 100rpx;
+  height: 100rpx;
+  background: #24BCC2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(36, 188, 194, 0.3);
+}
+
+.fab-icon {
+  width: 80rpx;
+  height: 80rpx;
+}

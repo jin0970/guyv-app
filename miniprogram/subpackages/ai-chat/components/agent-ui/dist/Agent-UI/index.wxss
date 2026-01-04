@@ -1,5 +1,5 @@
 
-  @import  'lowcode/style.wxss';
+  @import 'lowcode/style.wxss';
 
 #wd-page-root .wd-comp-id-scrollView1{height:100%}
 .ai-bot-chat__think-card{border:none;box-shadow:none;margin-bottom:12px}.ai-bot-chat__think-card .wd-card__header{padding:0;border:none}.ai-bot-chat__think-card .wd-card__body.is-footer{padding:0}

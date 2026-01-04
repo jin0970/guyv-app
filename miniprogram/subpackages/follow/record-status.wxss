@@ -1,0 +1,343 @@
+/* 页面容器 */
+.record-page {
+  min-height: 100vh;
+  background: #F8F9FB;
+  padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 顶部导航栏 */
+.record-header {
+  background: #FFFFFF;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  position: relative;
+  border-radius: 0 0 60rpx 60rpx;
+  padding-top: env(safe-area-inset-top);
+  box-shadow: 0 0 25rpx #ddd;
+}
+
+.back-btn {
+  margin-left: 50rpx;
+  margin-right: 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: url("https://test-1381697872.cos.ap-beijing.myqcloud.com/back.png");
+  background-size: cover;
+}
+
+
+.header-title {
+  text-align: center;
+  font-size: 42rpx;
+  letter-spacing: 0.1rem;
+  font-weight: 700;
+  color: #24BCC2;
+  position: relative;
+}
+
+/* 主内容区 */
+.record-content {
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 表单区块 */
+.form-section {
+  margin-bottom: 50rpx;
+}
+
+.form-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 32rpx;
+  color: #555;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+/* 输入框包装器 */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 2rpx solid transparent;
+  border-radius: 50rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.input-wrapper.focused {
+  border: 3rpx solid #24BCC2;
+  box-shadow: 0 0 10rpx rgba(36, 188, 194, 0.3);
+
+}
+
+.input-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  height: 100%;
+}
+
+.form-input::placeholder {
+  color: #999999;
+}
+
+/* 文本域包装器 */
+.textarea-wrapper {
+  background: #FFFFFF;
+  border: 2rpx solid transparent;
+  border-radius: 50rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.textarea-wrapper.focused {
+  border: 3rpx solid #24BCC2;
+  box-shadow: 0 0 10rpx rgba(36, 188, 194, 0.3);
+
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  font-size: 32rpx;
+  color: #333333;
+  line-height: 1.6;
+  letter-spacing: 0.1rem;
+  margin-bottom: 20rpx;
+}
+
+.form-textarea::placeholder {
+  color: #999999;
+}
+
+.textarea-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  padding-top: 20rpx;
+}
+
+/* 图片预览区域 */
+.image-preview-wrapper {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+/* 只有一张图片时，不要占满整行 */
+.image-preview-wrapper.single-image {
+  justify-content: flex-start;
+}
+
+.image-preview-wrapper.single-image .record-image-wrapper {
+  max-width: 60%;
+}
+
+.record-image-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.record-image {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.delete-image-btn {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  font-size: 32rpx;
+  line-height: 40rpx;
+  text-align: center;
+}
+
+.detail-block {
+  background: #f7f9fb;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  color: #444;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+
+.detail-row + .detail-row {
+  margin-top: 8rpx;
+}
+
+/* 记录信息白色卡片 */
+.record-info-block {
+  background: #ffffff;
+  border-radius: 24rpx;
+  /*box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);*/
+}
+
+.toolbar-btn {
+  width: 90rpx;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbar-icon {
+  width: 90rpx;
+  height: 90rpx;
+}
+
+/* 表情选择器 */
+.emoji-selector {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+  margin-top: 30rpx;
+}
+
+.emoji-item {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.emoji-bg {
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+  transition: transform 0.2s;
+}
+
+.emoji-item image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.emoji-item.selected {
+  transform: scale(1.2);
+  box-shadow: 0 4rpx 20rpx rgba(0 ,0,0, 0.3);
+}
+
+.emoji-bg-green {
+  background: #4CAF50;
+}
+
+.emoji-bg-yellow {
+  background: #FFC107;
+}
+
+.emoji-bg-orange {
+  background: #FF9800;
+}
+
+.emoji-bg-red {
+  background: #F44336;
+}
+
+.emoji-bg-teal {
+  background: #24BCC2;
+}
+
+/* 登录提示 */
+.login-tip {
+  background: #E3F2FD;
+  border: 2rpx solid #24BCC2;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-tip-text {
+  font-size: 26rpx;
+  color: #24BCC2;
+  flex: 1;
+}
+
+.login-btn-mini {
+  background: #24BCC2;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 40rpx;
+  border: none;
+  line-height: 1.5;
+  margin-left: 20rpx;
+}
+
+.login-btn-mini::after {
+  border: none;
+}
+
+/* 创建按钮 */
+.create-btn-wrapper {
+  margin-top: 60rpx;
+  padding: 0 20rpx;
+}
+
+.create-btn {
+  /*width: 100%;*/
+  height: 88rpx;
+  background: #24BCC2;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 0.1rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  line-height: 88rpx;
+}
+
+.create-btn::after {
+  border: none;
+}
+
+.create-btn text {
+  margin-right: 10rpx;
+}
+
+.plus-icon {
+  font-size: 40rpx;
+  font-weight: 300;
+}
+

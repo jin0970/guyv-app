@@ -1,0 +1,59 @@
+<view class="audio-record-page">
+  <!-- 顶部导航栏 -->
+  <view class="audio-header">
+    <view class="back-btn" bindtap="onBack">
+    </view>
+    <view class="header-title">记录现在状态</view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="audio-content">
+    <!-- 实时识别文本显示（自动滚动到底部） -->
+    <scroll-view class="prompt-text"
+                 wx:if="{{transcribedText}}"
+                 scroll-y="true"
+                 scroll-with-animation="true"
+                 scroll-into-view="transcribed-bottom">
+      <view>{{transcribedText}}</view>
+      <view id="transcribed-bottom"></view>
+    </scroll-view>
+    <view class="prompt-text" wx:else>说说你现在的感受吧</view>
+
+    <!-- 波形图显示区域 -->
+    <view class="waveform-container">
+      <view class="waveform-bar {{isRecording ? 'waveform-active' : ''}}"
+            wx:for="{{waveformData}}"
+            wx:key="index"
+            style="height: {{item}}rpx; animation-delay: {{index * 0.1}}s; background: {{isRecording ? (item > 120 ? '#24BCC2' : item > 90 ? '#5ECCD4' : '#E5F1F1') : '#E5F1F1'}};"></view>
+    </view>
+  </view>
+
+
+  <view class="audio-control-bg"></view>
+  <!-- 底部控制栏 -->
+  <view class="audio-controls">
+    <!-- 取消按钮 -->
+    <view class="control-btn cancel-btn" bindtap="onCancel">
+      <image wx:if="{{transcribedText && transcribedText.length > 0}}" class="control-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/no-on.png" mode="aspectFit"></image>
+      <image wx:else class="control-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/no.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 麦克风按钮 -->
+    <view class="mic-btn-wrapper">
+      <view class="mic-btn {{isRecording ? 'recording' : ''}}"
+            bindtouchstart="onStartRecord"
+            bindtouchend="onStopRecord"
+            bindtouchcancel="onStopRecord">
+        <image class="mic-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/add.png" mode="aspectFit"></image>
+      </view>
+      <view class="instruction-text">{{isRecording ? recordingTimeText : '长按开始记录'}}</view>
+    </view>
+
+    <!-- 确认按钮 -->
+    <view class="control-btn confirm-btn" bindtap="onConfirm">
+      <image wx:if="{{transcribedText && transcribedText.length > 0}}" class="control-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/yes-on.png" mode="aspectFit"></image>
+      <image wx:else class="control-icon" src="https://test-1381697872.cos.ap-beijing.myqcloud.com/yes.png" mode="aspectFit"></image>
+    </view>
+  </view>
+</view>
+

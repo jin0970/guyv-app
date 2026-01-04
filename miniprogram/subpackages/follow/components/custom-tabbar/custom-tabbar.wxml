@@ -1,0 +1,17 @@
+<view class="custom-tabbar">
+  <view 
+    class="tab-item {{currentKey === item.key ? 'active' : ''}}"
+    wx:for="{{tabList}}"
+    wx:key="key"
+    bindtap="switchTab"
+    data-item="{{item}}"
+  >
+    <image 
+      class="tab-icon"
+      src="{{currentKey === item.key ? item.selectedIconPath : item.iconPath}}"
+      mode="aspectFit"
+    />
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>
+

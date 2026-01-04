@@ -1,0 +1,210 @@
+.audio-record-page {
+  width: 100%;
+  min-height: 100vh;
+  max-height: 100vh;   /* 防止整体超出一屏 */
+  background: #F8F9FB;
+  display: flex;
+  flex-direction: column;
+  position: relative;  /* 给绝对定位子元素做参照 */
+  overflow: hidden;    /* 超出部分隐藏 */
+}
+
+/* 顶部导航栏 */
+.audio-header {
+  background: #FFFFFF;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  position: relative;
+  border-radius: 0 0 60rpx 60rpx;
+  padding-top: env(safe-area-inset-top);
+  box-shadow: 0 0 25rpx #ddd;
+}
+
+.back-btn {
+  margin-left: 50rpx;
+  margin-right: 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: url("https://test-1381697872.cos.ap-beijing.myqcloud.com/back.png");
+  background-size: cover;
+}
+
+
+.header-title {
+  text-align: center;
+  font-size: 42rpx;
+  letter-spacing: 0.1rem;
+  font-weight: 700;
+  color: #24BCC2;
+  position: relative;
+}
+
+
+
+/* 主内容区 */
+.audio-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 40rpx;
+  box-sizing: border-box;
+  overflow: hidden; /* 避免内容撑高整页 */
+}
+
+.prompt-text {
+  font-size: 54rpx;
+  font-weight: bold;
+  color: #444;
+  letter-spacing: 0.1rem;
+  margin-bottom: 40rpx;
+  text-align: center;
+  max-height: 300rpx;
+  width: 100%;
+  overflow-y: auto;     /* 开启滚动 */
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* 实时识别文本显示 */
+.transcribed-text {
+  width: 100%;
+  min-height: 200rpx;
+  max-height: 400rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  line-height: 1.8;
+  color: #333;
+  overflow-y: auto;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 波形图容器 */
+.waveform-container {
+  display: flex;
+  align-items: center; /* 底部对齐，让波形条从底部开始 */
+  justify-content: center;
+  gap: 8rpx;
+  width: 100%;
+  height: 200rpx;
+  margin-top: 40rpx;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+
+.waveform-bar {
+  width: 25rpx;
+  border-radius: 10rpx;
+  min-height: 60rpx; /* 最小高度，确保可见 */
+  transition: height 0.3s ease, background 0.3s ease;
+  opacity: 1;
+  flex-shrink: 0; /* 防止被压缩 */
+  /* height 和 background 由内联样式动态设置 */
+}
+
+.waveform-bar.waveform-active {
+  animation: waveform 1s ease-in-out infinite;
+}
+
+@keyframes waveform {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.5;
+  }
+}
+
+.audio-control-bg {
+  position: absolute;
+  z-index: 1;
+  top: 78%;
+  left: -370rpx;
+  background: #fff;
+  width: 1500rpx;
+  height: 1500rpx;
+  border-radius: 50%;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 底部控制栏 */
+.audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn {
+  flex: 0 0 120rpx; /* 不允许拉伸或收缩，固定宽度 */
+  z-index: 999;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #E8F5F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancel-btn {
+  margin-left: 50rpx;
+}
+
+.confirm-btn {
+  margin-right: 50rpx;
+}
+
+.control-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.mic-btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 2;
+  z-index: 999;
+}
+
+.mic-btn {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: #24BCC2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20rpx  #C8EEEF;
+  border: 7rpx solid #C8EEEF;
+  transition: all 0.3s ease;
+  transform: translateY(-120rpx);
+}
+
+.mic-btn.recording {
+  /*background: #FF6B6B;*/
+  transform: translateY(-120rpx) scale(1.1);
+  /*box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.4);*/
+}
+
+.mic-icon {
+  width: 70%;
+  height: 70%;
+}
+
+.instruction-text {
+  margin-top: 20rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #666;
+  transform: translateY(-100rpx);
+}
+
